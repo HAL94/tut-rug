@@ -1,64 +1,73 @@
+
 # === Base (Stage 0) ===
-FROM python:3.13-alpine3.21 AS base
+FROM python:3.13-slim AS base
 
-# operate in "unbuffered" mode for stdout and stderr
+ARG APP_UID=1000
+ARG APP_GID=1000
+
+RUN addgroup --gid "${APP_GID}" appuser && \
+    adduser --disabled-password --gecos "" --uid "${APP_UID}" --ingroup appuser appuser
+
 ENV PYTHONUNBUFFERED=1
-#  install uv by copying the binary from the official distroless
-COPY --from=ghcr.io/astral-sh/uv:0.5.11 /uv /uvx /bin/
-
-ENV UV_COMPILE_BYTE=1
+ENV UV_HTTP_TIMEOUT=300
+# ENV UV_CACHE_DIR=/tmp/uv-cache
+ENV UV_COMPILE_BYTECODE=1
 ENV UV_LINK_MODE=copy
 
+ENV HF_HOME=/tmp/huggingface_cache
+
+RUN mkdir -p /tmp/huggingface_cache && \
+    chown -R appuser:appuser /tmp/huggingface_cache
+
+
+COPY --from=ghcr.io/astral-sh/uv:0.5.11 /uv /uvx /bin/
+
 WORKDIR /src
+
 
 # === Dependencies (Stage 1) ===
-FROM base as deps
-
-WORKDIR /src
+FROM base AS deps
 
 COPY ./pyproject.toml ./uv.lock ./.python-version ./
 
-# INSTALL DEPS
-RUN --mount=type=cache,target=/root/.cache/uv \
-    --mount=type=bind,source=uv.lock,target=uv.lock \
-    --mount=type=bind,source=pyproject.toml,target=pyproject.toml \
+RUN --mount=type=cache,target=/tmp/uv-cache \
+    UV_CACHE_DIR=/tmp/uv-cache \
     uv sync --frozen --no-install-project --no-dev
 
 ENV PATH="/src/.venv/bin:$PATH"
 
-# === Runner (Stage 2) === 
+
+# === Runner (Stage 2) ===
 FROM deps AS runner
 
-RUN addgroup --system --gid 1001 appuser && \
-    adduser --system --uid 1001 appuser
-
 WORKDIR /src
 
-# 1. Copy the virtual environment from the deps stage
 COPY --from=deps --chown=appuser:appuser /src/.venv /src/.venv
-# 2. Copy your application source code
+
 COPY --chown=appuser:appuser ./ ./
 
+RUN chown appuser:appuser /src
+
 USER appuser
 
-CMD ["uv", "run", "-m", "app"]
+CMD ["python", "-m", "app"]
 
+
+# === Test (Stage 3) ===
 FROM deps AS test
-RUN addgroup --system --gid 1001 appuser && \
-    adduser --system --uid 1001 appuser
 
-RUN chown -R appuser:appuser /src/.venv
-USER appuser
-
-WORKDIR /src
 ENV UV_PROJECT_ENVIRONMENT=/src/.venv
 
 RUN uv sync --frozen --no-editable
 
+RUN chown -R appuser:appuser /src/.venv
+
 COPY --chown=appuser:appuser ./tests ./tests
 COPY --chown=appuser:appuser ./app ./app
-COPY --chown=appuser:appuser ./migrations ./migrations 
+COPY --chown=appuser:appuser ./migrations ./migrations
 COPY --chown=appuser:appuser ./alembic.ini ./alembic.ini
 COPY --chown=appuser:appuser ./pyproject.toml ./pyproject.toml
+
+USER appuser
 
 CMD ["pytest", "-v"]

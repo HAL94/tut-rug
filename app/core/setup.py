@@ -11,8 +11,12 @@ from app.api import api_router
 from app.core.config import Settings, get_settings
 from app.core.database import session_manager
 from app.core.exceptions import AppException
+from app.core.initialize_vector_db import init_vector_db
+from app.core.logging import configure_logging
 from app.dependencies.redis import get_redis_client
 from app.models import *  # noqa: F403
+
+configure_logging()
 
 logger = logging.getLogger("uvicorn.error")
 logger.setLevel(logging.ERROR)
@@ -28,6 +32,7 @@ class FastApp(FastAPI):
     async def _lifespan(self, _: Self, /) -> AsyncGenerator[None, Any]:
         redis_client = get_redis_client()
         await redis_client.connect()
+        await init_vector_db()
         yield
         await session_manager.close()
         await redis_client.disconnect()

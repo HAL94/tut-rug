@@ -1,80 +1,91 @@
 import asyncio
-from datetime import datetime
+import hashlib
+import logging
+import sys
+import unicodedata
+from collections.abc import Iterable
+from uuid import UUID
 
-from sqlalchemy import and_, or_
-from sqlalchemy.orm import selectinload
+from pgvector import Vector
+from sentence_transformers import SentenceTransformer
+from sqlalchemy import insert
+from sqlalchemy.dialects.postgresql import insert as pg_insert
 
 from app.core.database import session_manager
-from app.domain.todo import TodoBase
-from app.models import Todo
-from app.repositories.todo_repository import TodoRepository
+from app.core.logging import configure_logging
+from app.models import Chunk, Item
+
+configure_logging()
+
+ITEM_ID = "70e37d66-3779-495b-80a0-1ecadd382c9d"
+
+logger = logging.getLogger(__name__)
+
+sentences = [
+    "You can work from home on any day as long as you keep your core hours between nine and three.",
+    "The company provides full health insurance for you and your immediate family members.",
+    "If you need to take time off due to illness, please notify HR at least twenty-four hours before your shift.",
+    "We offer paid parental leave of up to twelve weeks with full salary coverage throughout the period.",
+    "You can submit travel expenses after a business trip and get reimbursed within ten working days.",
+    "All employees must sign an annual acknowledgment of our code of conduct to continue working here.",
+    "Flexible scheduling is available for team members who have completed their first year of employment.",
+    "You may request up to fifteen days of PTO each calendar year without approval once the quota is met.",
+    "Remote workers should ensure they have a reliable internet connection and a quiet workspace to maintain\
+          productivity.",
+    "We cover dental and vision insurance with no copays for in-network providers.",
+    "All communications about salary or performance must go through your direct manager, not HR directly.",
+    "If you need to take an unpaid leave to care for a sick parent, please submit Form B7 within five days.",
+    "The company provides stipends for home office equipment and ergonomic chairs up to two thousand dollars.",
+    "Employees must report any work-related injuries immediately to maintain workers compensation coverage.",
+    "You can exchange your unused vacation days for a one percent bonus at the end of each fiscal quarter.",
+    "Our remote work policy applies only to employees who have been with us for six months or more.",
+    "Please remember that all financial documents must be submitted digitally to avoid processing delays.",
+    "We prohibit any form of harassment, discrimination, or retaliation against colleagues at any time.",
+    "You can bank up to sixty unused vacation days per year if you don't use them by December thirty-first.",
+    "The wellness program includes free gym memberships and monthly mental health counseling sessions for active \
+        staff.",
+]
 
 
-async def run_pg():
+def generate_content_hash(sentences: Iterable[str]) -> str:
+    normalized = [" ".join(unicodedata.normalize("NFC", sentence).split()) for sentence in sentences]
+
+    content = "\n".join(normalized)
+
+    return hashlib.sha256(content.encode("utf-8")).hexdigest()
+
+
+async def run_ingestion():
+    model = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
+    embedding_vectors = model.encode(inputs=sentences)
+
     async with session_manager.session() as session:
-        repo = TodoRepository(session=session)
-
-        # todo_counts = await repo.count()
-        # print(f"Count of todos: {todo_counts}")
-
-        # created_todo = await repo.create({ "title": "New Todo" }, commit=True)
-        # print(f"newly created todo: {created_todo}, {type(created_todo)}")
-
-        # todos_paginated_result = await repo.get_many(options=[selectinload(Todo.subtasks)])
-        # assert len(todos_paginated_result.result) == 5
-        # print(f"[TodoRepo] get_all: {todos_paginated_result}")
-
-        # await repo.create_many(
-        #     [
-        #         {"title": "First Task in batch"},
-        #         {"title": "Second Task in batch"},
-        #         {"title": "Third Task in batch"},
-        #         {"title": "Fourth Task in batch"},
-        #         {"title": "Fifth Task in batch"},
-        #     ],
-        #     commit=False,
-        # )
-        # await repo.create_one()
-        # exists_ = await repo.exists(
-        #     [Todo.created_at.between(datetime(2026, 4, 1), datetime(2026, 4, 30))], as_not_exists=True
-        # )
-        # print(f"Do we have records with title like 'Task'? {'YES' if exists_ else 'NO'}")
-        # april_todos = Todo.created_at.between(datetime(2026, 2, 1), datetime(2026, 4, 28))
-        # contains_task_keyword = Todo.title.ilike("%item%")
-
-        # paginated_result = await repo.get_many(
-        #     where_clause=[or_(april_todos, contains_task_keyword)],
-        #     order_clause=[Todo.created_at.desc()],
-        #     options=[selectinload(Todo.subtasks)],
-        # )
-
-        # updated_todos = await repo.update_many_by_where([april_todos], {"title": "April Task"})
-        # print(f"updated_todos: {updated_todos}")
-
-        # result = await repo.update_many_by_pk(
-        #     [
-        #         TodoBase(id=45, title="April task in pydantic"),
-        #         {"title": "April Task 2", "id": 46},
-        #         {"title": "April Task 3", "id": 47},
-        #     ]
-        # )
-        # await session.commit()
-        # result = await repo.update(TodoBase(id=45, title="April Task (edit)"), [Todo.id == 45])
-        # print(Todo.columns())
-        # result = await repo.delete([], commit=True)
-        # await session.commit()
-        # print(f"Result: {result}")
-        result = await repo.update_many_by_pk(
-            [
-                TodoBase(id=56, title="April task 56th (edit 11)"),
-                TodoBase(id=61, title="April Task 57 (edit 22)"),
-                TodoBase(id=62, title="New April Task (edit 33)"),
-            ],
+        logger.info("[Ingestion]: ingesting...")
+        logger.info("[Ingestion]: creating HR document for remote work policy..")
+        insert_item_stmt = pg_insert(Item).values(
+            id=UUID(ITEM_ID), title="Work from home policy", content_hash=generate_content_hash(sentences)
         )
-        await session.commit()
+        insert_item_stmt = insert_item_stmt.on_conflict_do_update(
+            index_elements=["id"],
+            set_={
+                "title": insert_item_stmt.excluded.title,
+                "content_hash": insert_item_stmt.excluded.content_hash,
+            },
+        )
+        insert_item_stmt = insert_item_stmt.returning(Item)
+        item = await session.scalar(insert_item_stmt)
 
-        print(f"Result: {result}")
+        if not item:
+            logger.info("[Ingestion]: failed to create item")
+            sys.exit(-1)
+            return
+        payload: dict[str, list[Vector]] = []
+        for actual_sentence, sentence_emb in zip(sentences, embedding_vectors):
+            payload.append({"item_id": item.id, "embedding": Vector(sentence_emb), "content": actual_sentence})
+        await session.execute(insert(Chunk), payload)
+        await session.commit()
+        logger.info("[Ingestion]: success..")
 
 
 if __name__ == "__main__":
-    asyncio.run(run_pg())
+    asyncio.run(run_ingestion())

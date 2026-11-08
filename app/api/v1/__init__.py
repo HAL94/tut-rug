@@ -1,7 +1,7 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
+from sqlalchemy import text
 
-from .auth import auth_router
-from .todos import todos_router
+from app.core.database import session_manager
 
 v1_router = APIRouter(prefix="/v1")
 
@@ -11,5 +11,11 @@ def welcome():
     return {"Welcome": "to your seed project"}
 
 
-v1_router.include_router(todos_router)
-v1_router.include_router(auth_router)
+@v1_router.get("/health")
+async def health():
+    try:
+        async with session_manager.session() as session:
+            await session.execute(text("SELECT 1"))
+            return {"health": "ok"}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"An unknown error occured {e!s}")
