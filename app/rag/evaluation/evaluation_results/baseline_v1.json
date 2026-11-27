@@ -1,0 +1,678 @@
+{
+  "run_at": "2026-11-22T06:37:48.708139+00:00",
+  "experiment": "baseline_v1",
+  "config": {
+    "top_k": 5,
+    "similarity_threshold": 0.8,
+    "metric": "cosine_similarity"
+  },
+  "summary": {
+    "experiment": "baseline_v1",
+    "top_k": 5,
+    "answerable_count": 8,
+    "unanswerable_count": 3,
+    "mean_recall_at_5": 0.0,
+    "mean_precision_at_5": 0.0,
+    "mean_mrr": 0.0,
+    "unanswerable_false_positive_rate": 0.0
+  },
+  "results": [
+    {
+      "id": "travel_001",
+      "question": "Which team should an employee contact if they feel unsafe traveling to a particular location on behalf of GitLab?",
+      "category": "direct",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        545,
+        548
+      ],
+      "retrieved_chunks": [
+        {
+          "chunk_id": 610,
+          "content": "Team member safety and security are a top priority for GitLab. If a team member feels uncomfortable or unsafe traveling to a location on GitLab's behalf due to concerns about the location, region, personal health, or other safety or security risks, please contact the People Safety & Security (PSS) team via Compass or email. The People Safety & Security team will assist by helping to connect the team member with the right resources.\nPlease note that team member travel is not required unless deemed essential to the role. Please speak to your manager about whether the travel is mandatory and required for your role.",
+          "heading": "Travel Safety and Security",
+          "document_title": "travel_data.pdf",
+          "source": "https://handbook.gitlab.com/handbook/finance/travel/",
+          "similarity": 0.8406
+        },
+        {
+          "chunk_id": 613,
+          "content": "Please refer to the Internal Handbook for Information Security Considerations for GitLab Team members traveling abroad.",
+          "heading": "Information Security Considerations",
+          "document_title": "travel_data.pdf",
+          "source": "https://handbook.gitlab.com/handbook/finance/travel/",
+          "similarity": 0.7031
+        },
+        {
+          "chunk_id": 617,
+          "content": "GitLab's Business Travel Accident Policy provides comprehensive protection for team members traveling domestically and internationally on business. View policy document.",
+          "heading": "Business Travel Emergency Support and Insurance > Business Travel Insurance Coverage",
+          "document_title": "travel_data.pdf",
+          "source": "https://handbook.gitlab.com/handbook/finance/travel/",
+          "similarity": 0.6611
+        },
+        {
+          "chunk_id": 621,
+          "content": "During your working travel your restricted data could be exposed. If you feel that your travel frequency may expose your data please keep in mind the following points to ensure that sensitive data contained in your devices will not be compromised:\n_\n- VPN - If you are connecting from an untrusted network you should use a VPN connection to avoid MITM Attack or similar.\n- Devices in public places - If you are using your device in a public place someone could read restricted data from your screen, you should protect your screen with a special film that ensure your privacy, here you can find some samples.\n- Speaking in crowded places - Ensure that when you are talking about restricted data you are in a secure place and no-one can hear you.\n- 1Password travel mode - If you are approaching travel in a risky country or you have to leave your devices in an insecure place, please use Travel Mode in 1Password to ensure that your vaults will be safe if your device is compromised.\nWhen traveling, there is the possibility that customs, border control, or other law enforcement agents demand that you provide the password to your laptop or mobile device. If this happens to you in regards to a company-owned account or device, GitLab recommends that you comply with any such requests without protesting. If you do end up providing a password to any device or account that has access to GitLab resources (including your personal devices), you should follow the process to engage Security on-call as soon as you can safely do so. Even if you do not provide a password, if any of your devices are permanently seized or even temporarily removed from sight, you should also engage the Security on-call.\nFor additional security specifically when traveling through an airport, the following advice is provided:\n- Completely power-off laptops and mobile devices before any security checkpoints. This reduces the risk of attacks that may be conducted against machines in a sleep mode, where the disk encryption is not being actively enforced.\n- Prior to the trip, remove any sensitive data from your local machine that is not absolutely required. Refer to the Data Classification Standards for more information.\n- If you are aware of any circumstances with your travel that may present a unique security risk (such as traveling to specialty conferences like Defcon), you may request advice in the #security-division Slack channel.",
+          "heading": "Secure your data during travels",
+          "document_title": "travel_data.pdf",
+          "source": "https://handbook.gitlab.com/handbook/finance/travel/",
+          "similarity": 0.6149
+        },
+        {
+          "chunk_id": 614,
+          "content": "- International SOS 24/7 Assistance: +1 215 942 8226\n- [Email: philadelphia@internationalsos.com](mailto:philadelphia@internationalsos.com)\n- [Mobile App: Download the ISOS Assistance App](https://www.internationalsos.com/subscriber/assistance-app)\nEmergency Assistance Program with International SOS\nGitLab provides team members with comprehensive emergency support through International SOS (ISOS) during business travel worldwide. Your coverage is automatic and year-round.",
+          "heading": "Business Travel Emergency Support and Insurance > Quick Emergency Contacts",
+          "document_title": "travel_data.pdf",
+          "source": "https://handbook.gitlab.com/handbook/finance/travel/",
+          "similarity": 0.6017
+        }
+      ],
+      "top_similarity": 0.8406,
+      "passed_threshold": true,
+      "label_status": "verified",
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "first_relevant_rank": null,
+        "reciprocal_rank": 0.0,
+        "hits": 0
+      }
+    },
+    {
+      "id": "travel_002",
+      "question": "What should an employee do if border officials demand their laptop password during a business trip?",
+      "category": "indirect",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        556
+      ],
+      "retrieved_chunks": [
+        {
+          "chunk_id": 621,
+          "content": "During your working travel your restricted data could be exposed. If you feel that your travel frequency may expose your data please keep in mind the following points to ensure that sensitive data contained in your devices will not be compromised:\n_\n- VPN - If you are connecting from an untrusted network you should use a VPN connection to avoid MITM Attack or similar.\n- Devices in public places - If you are using your device in a public place someone could read restricted data from your screen, you should protect your screen with a special film that ensure your privacy, here you can find some samples.\n- Speaking in crowded places - Ensure that when you are talking about restricted data you are in a secure place and no-one can hear you.\n- 1Password travel mode - If you are approaching travel in a risky country or you have to leave your devices in an insecure place, please use Travel Mode in 1Password to ensure that your vaults will be safe if your device is compromised.\nWhen traveling, there is the possibility that customs, border control, or other law enforcement agents demand that you provide the password to your laptop or mobile device. If this happens to you in regards to a company-owned account or device, GitLab recommends that you comply with any such requests without protesting. If you do end up providing a password to any device or account that has access to GitLab resources (including your personal devices), you should follow the process to engage Security on-call as soon as you can safely do so. Even if you do not provide a password, if any of your devices are permanently seized or even temporarily removed from sight, you should also engage the Security on-call.\nFor additional security specifically when traveling through an airport, the following advice is provided:\n- Completely power-off laptops and mobile devices before any security checkpoints. This reduces the risk of attacks that may be conducted against machines in a sleep mode, where the disk encryption is not being actively enforced.\n- Prior to the trip, remove any sensitive data from your local machine that is not absolutely required. Refer to the Data Classification Standards for more information.\n- If you are aware of any circumstances with your travel that may present a unique security risk (such as traveling to specialty conferences like Defcon), you may request advice in the #security-division Slack channel.",
+          "heading": "Secure your data during travels",
+          "document_title": "travel_data.pdf",
+          "source": "https://handbook.gitlab.com/handbook/finance/travel/",
+          "similarity": 0.5872
+        },
+        {
+          "chunk_id": 613,
+          "content": "Please refer to the Internal Handbook for Information Security Considerations for GitLab Team members traveling abroad.",
+          "heading": "Information Security Considerations",
+          "document_title": "travel_data.pdf",
+          "source": "https://handbook.gitlab.com/handbook/finance/travel/",
+          "similarity": 0.5049
+        },
+        {
+          "chunk_id": 610,
+          "content": "Team member safety and security are a top priority for GitLab. If a team member feels uncomfortable or unsafe traveling to a location on GitLab's behalf due to concerns about the location, region, personal health, or other safety or security risks, please contact the People Safety & Security (PSS) team via Compass or email. The People Safety & Security team will assist by helping to connect the team member with the right resources.\nPlease note that team member travel is not required unless deemed essential to the role. Please speak to your manager about whether the travel is mandatory and required for your role.",
+          "heading": "Travel Safety and Security",
+          "document_title": "travel_data.pdf",
+          "source": "https://handbook.gitlab.com/handbook/finance/travel/",
+          "similarity": 0.4851
+        },
+        {
+          "chunk_id": 617,
+          "content": "GitLab's Business Travel Accident Policy provides comprehensive protection for team members traveling domestically and internationally on business. View policy document.",
+          "heading": "Business Travel Emergency Support and Insurance > Business Travel Insurance Coverage",
+          "document_title": "travel_data.pdf",
+          "source": "https://handbook.gitlab.com/handbook/finance/travel/",
+          "similarity": 0.462
+        },
+        {
+          "chunk_id": 615,
+          "content": "- Medical emergencies or illness during travel; including payment of Emergency Medical Expenses\n- Claims Assistance for the Business Travel Insurance Policy\n- Safety and security concerns\n- Pre-trip planning and health advice",
+          "heading": "Business Travel Emergency Support and Insurance > Quick Emergency Contacts > When to Use International SOS",
+          "document_title": "travel_data.pdf",
+          "source": "https://handbook.gitlab.com/handbook/finance/travel/",
+          "similarity": 0.4561
+        }
+      ],
+      "top_similarity": 0.5872,
+      "passed_threshold": false,
+      "label_status": "verified",
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "first_relevant_rank": null,
+        "reciprocal_rank": 0.0,
+        "hits": 0
+      }
+    },
+    {
+      "id": "travel_003",
+      "question": "How many annual vacation days are provided to employees, and can unused days be carried over?",
+      "category": "unanswerable",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "retrieved_chunks": [
+        {
+          "chunk_id": 622,
+          "content": "[Understand the guidelines of our Global Travel and Expense Policy before you travel.](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/main/handbook/finance/expenses)",
+          "heading": "Expenses While Traveling",
+          "document_title": "travel_data.pdf",
+          "source": "https://handbook.gitlab.com/handbook/finance/travel/",
+          "similarity": 0.4101
+        },
+        {
+          "chunk_id": 618,
+          "content": "Accidental Death\n\n5× Annual Salary (up to USD 500,000)\n\nMedical Expense Benefits\n\nUp to $250,000 per occurrence\n\nEmergency Medical Benefits\n\nUp to $10,000\n\nEmergency Medical Evacuation 100% of Covered Expenses\n\nSecurity Evacuation\n\nIncludes natural disaster evacuation\n\nPersonal Deviation\n\nExtended coverage for personal travel (25% of business trip length)\n\nTrip Duration\n\nCovered for trips less than 180 days\n\nBaggage Protection\n\nMaximum of $2,500, see policy for details\n\nFamily Coverage\n\nIncludes spouse, domestic partners, and children under 26 when traveling with you\n\nCoverage Type\n\nBenefits\nNote: This policy is primary and will pay before any personal accident policies\nSee the Policy details and Market Sheet for limits and exclusions",
+          "heading": "Business Travel Emergency Support and Insurance > Business Travel Insurance Coverage > Key Coverage Details",
+          "document_title": "travel_data.pdf",
+          "source": "https://handbook.gitlab.com/handbook/finance/travel/",
+          "similarity": 0.4083
+        },
+        {
+          "chunk_id": 617,
+          "content": "GitLab's Business Travel Accident Policy provides comprehensive protection for team members traveling domestically and internationally on business. View policy document.",
+          "heading": "Business Travel Emergency Support and Insurance > Business Travel Insurance Coverage",
+          "document_title": "travel_data.pdf",
+          "source": "https://handbook.gitlab.com/handbook/finance/travel/",
+          "similarity": 0.4076
+        },
+        {
+          "chunk_id": 613,
+          "content": "Please refer to the Internal Handbook for Information Security Considerations for GitLab Team members traveling abroad.",
+          "heading": "Information Security Considerations",
+          "document_title": "travel_data.pdf",
+          "source": "https://handbook.gitlab.com/handbook/finance/travel/",
+          "similarity": 0.4033
+        },
+        {
+          "chunk_id": 610,
+          "content": "Team member safety and security are a top priority for GitLab. If a team member feels uncomfortable or unsafe traveling to a location on GitLab's behalf due to concerns about the location, region, personal health, or other safety or security risks, please contact the People Safety & Security (PSS) team via Compass or email. The People Safety & Security team will assist by helping to connect the team member with the right resources.\nPlease note that team member travel is not required unless deemed essential to the role. Please speak to your manager about whether the travel is mandatory and required for your role.",
+          "heading": "Travel Safety and Security",
+          "document_title": "travel_data.pdf",
+          "source": "https://handbook.gitlab.com/handbook/finance/travel/",
+          "similarity": 0.399
+        }
+      ],
+      "top_similarity": 0.4101,
+      "passed_threshold": false,
+      "label_status": "unanswerable_test",
+      "metrics": {
+        "false_positive": false,
+        "abstained": true
+      }
+    },
+    {
+      "id": "product_001",
+      "question": "What is the primary mission of GitLab's Product Team?",
+      "category": "direct",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        530
+      ],
+      "retrieved_chunks": [
+        {
+          "chunk_id": 606,
+          "content": "[Learn about our Product Leadership Team and learn about them via their personal README's.](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/main/handbook/product/product-leaders/product-leadership)",
+          "heading": "Product Management > Our Product Leadership Team",
+          "document_title": "product_data.pdf",
+          "source": "https://handbook.gitlab.com/handbook/product/",
+          "similarity": 0.7969
+        },
+        {
+          "chunk_id": 593,
+          "content": "- [The Product Team is led by Manav Khurana.](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/main/handbook/product/readmes/manav-readme)\n- The Product Handbook focuses on how we do product at GitLab.\n- Please see Product Direction to learn about what the Product Team plans to build.",
+          "heading": "Welcome to the Product Team Handbook",
+          "document_title": "product_data.pdf",
+          "source": "https://handbook.gitlab.com/handbook/product/",
+          "similarity": 0.7318
+        },
+        {
+          "chunk_id": 603,
+          "content": "[Understand the roles and responsibilities of product managers.](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/main/job-description-library/product/product-manager)",
+          "heading": "Product Management > Product Manager Responsibilities",
+          "document_title": "product_data.pdf",
+          "source": "https://handbook.gitlab.com/handbook/product/",
+          "similarity": 0.7212
+        },
+        {
+          "chunk_id": 604,
+          "content": "Want to know more on what being a Product Manager at GitLab is like? Checkout our Product Management guide for helpful information like our Career Development Framework and learning/development resources.",
+          "heading": "Product Management > Being a Product Manager at GitLab",
+          "document_title": "product_data.pdf",
+          "source": "https://handbook.gitlab.com/handbook/product/",
+          "similarity": 0.6996
+        },
+        {
+          "chunk_id": 602,
+          "content": "Learn about GitLab as a product, including what does it mean to be a single application, our subscription tiers and pricing model, and the basics of permissions in the platform.",
+          "heading": "Product Management > About the GitLab Product",
+          "document_title": "product_data.pdf",
+          "source": "https://handbook.gitlab.com/handbook/product/",
+          "similarity": 0.6971
+        }
+      ],
+      "top_similarity": 0.7969,
+      "passed_threshold": false,
+      "label_status": "verified",
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "first_relevant_rank": null,
+        "reciprocal_rank": 0.0,
+        "hits": 0
+      }
+    },
+    {
+      "id": "product_002",
+      "question": "What outcome does GitLab's Product organization aim to achieve for its customers?",
+      "category": "indirect",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        530
+      ],
+      "retrieved_chunks": [
+        {
+          "chunk_id": 606,
+          "content": "[Learn about our Product Leadership Team and learn about them via their personal README's.](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/main/handbook/product/product-leaders/product-leadership)",
+          "heading": "Product Management > Our Product Leadership Team",
+          "document_title": "product_data.pdf",
+          "source": "https://handbook.gitlab.com/handbook/product/",
+          "similarity": 0.6653
+        },
+        {
+          "chunk_id": 595,
+          "content": "We create products and experiences that customers love and value.\n- Consistency wins as you scale. Our organizational goal is to create a Product Manager (PM) system that maximizes the chances of success across new products, new features, and new team members.\n- We are shipping an experience, and not just a product. Don't forget about the links between the product and the website, pricing & packaging, documentation, sales, support, etc.\n- It's about our customers and doing a job for them, not the product itself. Think externally about customer problems, not internally about the technology.\n- It's about love AND value. Will customers value what we are building? We need to make sure what we build helps build and extract customer value.",
+          "heading": "Product Team Mission",
+          "document_title": "product_data.pdf",
+          "source": "https://handbook.gitlab.com/handbook/product/",
+          "similarity": 0.6592
+        },
+        {
+          "chunk_id": 603,
+          "content": "[Understand the roles and responsibilities of product managers.](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/main/job-description-library/product/product-manager)",
+          "heading": "Product Management > Product Manager Responsibilities",
+          "document_title": "product_data.pdf",
+          "source": "https://handbook.gitlab.com/handbook/product/",
+          "similarity": 0.6402
+        },
+        {
+          "chunk_id": 601,
+          "content": "[To learn how the GitLab product and our Teams are organized review our Product Categorization section.](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/main/handbook/product/categories)",
+          "heading": "Product Management > Product sections, stages, groups, and categories",
+          "document_title": "product_data.pdf",
+          "source": "https://handbook.gitlab.com/handbook/product/",
+          "similarity": 0.6401
+        },
+        {
+          "chunk_id": 602,
+          "content": "Learn about GitLab as a product, including what does it mean to be a single application, our subscription tiers and pricing model, and the basics of permissions in the platform.",
+          "heading": "Product Management > About the GitLab Product",
+          "document_title": "product_data.pdf",
+          "source": "https://handbook.gitlab.com/handbook/product/",
+          "similarity": 0.6338
+        }
+      ],
+      "top_similarity": 0.6653,
+      "passed_threshold": false,
+      "label_status": "verified",
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "first_relevant_rank": null,
+        "reciprocal_rank": 0.0,
+        "hits": 0
+      }
+    },
+    {
+      "id": "product_003",
+      "question": "How many annual vacation days can GitLab employees carry over into the following year?",
+      "category": "unanswerable",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "retrieved_chunks": [
+        {
+          "chunk_id": 622,
+          "content": "[Understand the guidelines of our Global Travel and Expense Policy before you travel.](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/main/handbook/finance/expenses)",
+          "heading": "Expenses While Traveling",
+          "document_title": "travel_data.pdf",
+          "source": "https://handbook.gitlab.com/handbook/finance/travel/",
+          "similarity": 0.5654
+        },
+        {
+          "chunk_id": 610,
+          "content": "Team member safety and security are a top priority for GitLab. If a team member feels uncomfortable or unsafe traveling to a location on GitLab's behalf due to concerns about the location, region, personal health, or other safety or security risks, please contact the People Safety & Security (PSS) team via Compass or email. The People Safety & Security team will assist by helping to connect the team member with the right resources.\nPlease note that team member travel is not required unless deemed essential to the role. Please speak to your manager about whether the travel is mandatory and required for your role.",
+          "heading": "Travel Safety and Security",
+          "document_title": "travel_data.pdf",
+          "source": "https://handbook.gitlab.com/handbook/finance/travel/",
+          "similarity": 0.5501
+        },
+        {
+          "chunk_id": 613,
+          "content": "Please refer to the Internal Handbook for Information Security Considerations for GitLab Team members traveling abroad.",
+          "heading": "Information Security Considerations",
+          "document_title": "travel_data.pdf",
+          "source": "https://handbook.gitlab.com/handbook/finance/travel/",
+          "similarity": 0.544
+        },
+        {
+          "chunk_id": 617,
+          "content": "GitLab's Business Travel Accident Policy provides comprehensive protection for team members traveling domestically and internationally on business. View policy document.",
+          "heading": "Business Travel Emergency Support and Insurance > Business Travel Insurance Coverage",
+          "document_title": "travel_data.pdf",
+          "source": "https://handbook.gitlab.com/handbook/finance/travel/",
+          "similarity": 0.5248
+        },
+        {
+          "chunk_id": 604,
+          "content": "Want to know more on what being a Product Manager at GitLab is like? Checkout our Product Management guide for helpful information like our Career Development Framework and learning/development resources.",
+          "heading": "Product Management > Being a Product Manager at GitLab",
+          "document_title": "product_data.pdf",
+          "source": "https://handbook.gitlab.com/handbook/product/",
+          "similarity": 0.5056
+        }
+      ],
+      "top_similarity": 0.5654,
+      "passed_threshold": false,
+      "label_status": "unanswerable_test",
+      "metrics": {
+        "false_positive": false,
+        "abstained": true
+      }
+    },
+    {
+      "id": "ama_001",
+      "question": "How often is the CEO AMA held?",
+      "category": "direct",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        521
+      ],
+      "retrieved_chunks": [
+        {
+          "chunk_id": 586,
+          "content": "While most AMAs only occur once or as requested, some AMAs are scheduled regularly.\nAMA with the CEO EBA to CEO Monthly\n\nN/A\n\nEBA to CEO\n\nAMAs\n\nDRI\n\nAMA Frequency Alternate Hosts Scheduling DRI",
+          "heading": "Reoccurring AMAs & DRI",
+          "document_title": "ama_data.pdf",
+          "source": "https://handbook.gitlab.com/handbook/company/amas/",
+          "similarity": 0.757
+        },
+        {
+          "chunk_id": 585,
+          "content": "An AMA (Ask Me Anything) is a session for team members to ask a specific individual or group of individuals questions either generally or on a specific topic.\nExamples include a specific executive member, a particular project, quarterly report follow-up, and regarding a significant policy change at GitLab.",
+          "heading": null,
+          "document_title": "ama_data.pdf",
+          "source": "https://handbook.gitlab.com/handbook/company/amas/",
+          "similarity": 0.5977
+        },
+        {
+          "chunk_id": 588,
+          "content": "1. To request an AMA be put on the GitLab team meetings calendar, the requestor should find a date and time on the GitLab Team Meetings calendar that works for the AMA host.\n2. The requestor will slack the EBA for their department in the #eba-team Slack Channel and provide the following information:\n- Title of AMA\n- Public or Private Livestream\n- Date & Time (YYYY-MM-DD PST)\n- Host\n- Moderator\n- Agenda Link\n- [Attendees (specify if calendar invitations go to specific teams or to gitlab-team-members@gitlab.com)](mailto:gitlab-team-members@gitlab.com)\n- Confirm if this call is \"open to friends and family\"\n3. The EBA will create the event in the EBA Zoom account and add it to the GitLab team meetings calendar.\n- The EBA will add the AMA document link in the description and invite the specified attendees to the meeting.\n- In order to limit traffic in the document during the call, the link for the AMA document in the meeting invitation should contain \"/ preview\" at the end of the address to direct attendees to the preview version, with instructions in the body of the document directing those who have questions to editable version.\n- The EBA will add Alternate Hosts if applicable.",
+          "heading": "Request an AMA > Steps to Request an AMA",
+          "document_title": "ama_data.pdf",
+          "source": "https://handbook.gitlab.com/handbook/company/amas/",
+          "similarity": 0.5595
+        },
+        {
+          "chunk_id": 587,
+          "content": "- The EBA Team manages the GitLab Team Meetings calendar and their events.\n- The EBA Team moderate Group Conversations and AMAs.\n- As part of designated Bring Your Family and Friends to Work events, some AMAs will be open to family members (including kids) and friends. These AMAs will be a subset of AMAs that do not contain sensitive data (sensitive data includes: information we usually don't share publicly). These events will be publicized ahead of time through #whats-happening-at-gitlab. The calendar invite for these AMAs will specify that they are \"open to family and friends.\" To arrange this, reach out to your EBA team member and ask them to update the calendar invite to show \"open to family and friends\". In the event your EBA is OOO, please reach out in slack to '@exec-admins' to add it.\nWe suggest each person attend via their own device to avoid hybrid meetings. We encourage you to follow up with your guest after to debrief and share call impressions. For this it might be good to be in the same room but only if you are sure not to get echo's.",
+          "heading": "Request an AMA",
+          "document_title": "ama_data.pdf",
+          "source": "https://handbook.gitlab.com/handbook/company/amas/",
+          "similarity": 0.5284
+        },
+        {
+          "chunk_id": 591,
+          "content": "Attendance is optional - if you are unable to attend an AMA at its scheduled time, don't let that hold you back!\n1. Please enter your questions or comments on the linked Google Doc. Preface your question with your full name (first and last name) because there might be other people with your first name on the call and it's helpful to newcomers if they are distinguished. Remember First Post is a Badge of Honor.\n2. Keep in mind that an AMA may be live streamed and shared publicly and that it's okay to opt out of using your name due to safety and privacy concerns.\n3. Please do not include customer names in your questions/comments.\n4. Be ready to ask your question out loud as it comes up in the queue.\n5. When speaking on the call, please say your name first, to help others know who is speaking.\n6. Please don't use the Zoom chat to add information but add them to the doc so people reading the agenda after the call can also benefit.\n7. Not everything has to be a question. If you have a comment, bias to putting it into the Google Doc so that those who weren't able to attend the meeting live can see what you had to say (and any responses that arose from it).\n8. Thanking and recognizing people is very important.\n9. It's okay to add a question to the end of the queue in the Google Doc as the conversation is taking place.\n10. You can contribute by taking notes to transcribe the answers during the conversation. Thanks!\n11. Make sure there are at least 10 empty items in the list (that just contain a space) for people to add new questions.",
+          "heading": "For Attendees",
+          "document_title": "ama_data.pdf",
+          "source": "https://handbook.gitlab.com/handbook/company/amas/",
+          "similarity": 0.5241
+        }
+      ],
+      "top_similarity": 0.757,
+      "passed_threshold": false,
+      "label_status": "verified",
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "first_relevant_rank": null,
+        "reciprocal_rank": 0.0,
+        "hits": 0
+      }
+    },
+    {
+      "id": "ama_002",
+      "question": "Who moderates AMAs?",
+      "category": "direct",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        527
+      ],
+      "retrieved_chunks": [
+        {
+          "chunk_id": 592,
+          "content": "The EBA team is responsible for moderating the following calls on a rotational basis:\n- AMAs (If requested with sufficient notice as per the instructions in the request an AMA section).\nThe teams will assist with moderating calls where the audience is applicable to all GitLab team members. In the event that a separate meeting needs to be scheduled on the team calendar with only a specified invitee list, the host or the EBA for the host's organization will be responsible for moderating the call.\nRecording or commencement of live stream should not be started without alignment with the host. Moderator should check with host for readiness at the scheduled start time before hitting record.",
+          "heading": "For Moderators",
+          "document_title": "ama_data.pdf",
+          "source": "https://handbook.gitlab.com/handbook/company/amas/",
+          "similarity": 0.6143
+        },
+        {
+          "chunk_id": 586,
+          "content": "While most AMAs only occur once or as requested, some AMAs are scheduled regularly.\nAMA with the CEO EBA to CEO Monthly\n\nN/A\n\nEBA to CEO\n\nAMAs\n\nDRI\n\nAMA Frequency Alternate Hosts Scheduling DRI",
+          "heading": "Reoccurring AMAs & DRI",
+          "document_title": "ama_data.pdf",
+          "source": "https://handbook.gitlab.com/handbook/company/amas/",
+          "similarity": 0.5426
+        },
+        {
+          "chunk_id": 585,
+          "content": "An AMA (Ask Me Anything) is a session for team members to ask a specific individual or group of individuals questions either generally or on a specific topic.\nExamples include a specific executive member, a particular project, quarterly report follow-up, and regarding a significant policy change at GitLab.",
+          "heading": null,
+          "document_title": "ama_data.pdf",
+          "source": "https://handbook.gitlab.com/handbook/company/amas/",
+          "similarity": 0.5389
+        },
+        {
+          "chunk_id": 609,
+          "content": "_",
+          "heading": null,
+          "document_title": "travel_data.pdf",
+          "source": "https://handbook.gitlab.com/handbook/finance/travel/",
+          "similarity": 0.5328
+        },
+        {
+          "chunk_id": 590,
+          "content": "The Moderator of a Zoom call is the person that has Zoom's Host level permission. Host level permission in Zoom permits streaming a call to YouTube, starting or ending a recording and giving co-hosting permissions to others.\nThe Moderator of a Zoom call is the person who is in charge of starting the call i.e. initiating the streaming to YouTube; updating the stream from public to private if a sensitive topic is mentioned, and keeping the meeting running efficiently and on time so that it does not go over the Quick Meeting time frame.",
+          "heading": "Defining Terms > Moderator",
+          "document_title": "ama_data.pdf",
+          "source": "https://handbook.gitlab.com/handbook/company/amas/",
+          "similarity": 0.5301
+        }
+      ],
+      "top_similarity": 0.6143,
+      "passed_threshold": false,
+      "label_status": "verified",
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "first_relevant_rank": null,
+        "reciprocal_rank": 0.0,
+        "hits": 0
+      }
+    },
+    {
+      "id": "ama_003",
+      "question": "What is the recurring cadence of the CEO's town hall-style Q&A?",
+      "category": "Indirect",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        521
+      ],
+      "retrieved_chunks": [
+        {
+          "chunk_id": 586,
+          "content": "While most AMAs only occur once or as requested, some AMAs are scheduled regularly.\nAMA with the CEO EBA to CEO Monthly\n\nN/A\n\nEBA to CEO\n\nAMAs\n\nDRI\n\nAMA Frequency Alternate Hosts Scheduling DRI",
+          "heading": "Reoccurring AMAs & DRI",
+          "document_title": "ama_data.pdf",
+          "source": "https://handbook.gitlab.com/handbook/company/amas/",
+          "similarity": 0.6153
+        },
+        {
+          "chunk_id": 585,
+          "content": "An AMA (Ask Me Anything) is a session for team members to ask a specific individual or group of individuals questions either generally or on a specific topic.\nExamples include a specific executive member, a particular project, quarterly report follow-up, and regarding a significant policy change at GitLab.",
+          "heading": null,
+          "document_title": "ama_data.pdf",
+          "source": "https://handbook.gitlab.com/handbook/company/amas/",
+          "similarity": 0.5332
+        },
+        {
+          "chunk_id": 591,
+          "content": "Attendance is optional - if you are unable to attend an AMA at its scheduled time, don't let that hold you back!\n1. Please enter your questions or comments on the linked Google Doc. Preface your question with your full name (first and last name) because there might be other people with your first name on the call and it's helpful to newcomers if they are distinguished. Remember First Post is a Badge of Honor.\n2. Keep in mind that an AMA may be live streamed and shared publicly and that it's okay to opt out of using your name due to safety and privacy concerns.\n3. Please do not include customer names in your questions/comments.\n4. Be ready to ask your question out loud as it comes up in the queue.\n5. When speaking on the call, please say your name first, to help others know who is speaking.\n6. Please don't use the Zoom chat to add information but add them to the doc so people reading the agenda after the call can also benefit.\n7. Not everything has to be a question. If you have a comment, bias to putting it into the Google Doc so that those who weren't able to attend the meeting live can see what you had to say (and any responses that arose from it).\n8. Thanking and recognizing people is very important.\n9. It's okay to add a question to the end of the queue in the Google Doc as the conversation is taking place.\n10. You can contribute by taking notes to transcribe the answers during the conversation. Thanks!\n11. Make sure there are at least 10 empty items in the list (that just contain a space) for people to add new questions.",
+          "heading": "For Attendees",
+          "document_title": "ama_data.pdf",
+          "source": "https://handbook.gitlab.com/handbook/company/amas/",
+          "similarity": 0.5016
+        },
+        {
+          "chunk_id": 588,
+          "content": "1. To request an AMA be put on the GitLab team meetings calendar, the requestor should find a date and time on the GitLab Team Meetings calendar that works for the AMA host.\n2. The requestor will slack the EBA for their department in the #eba-team Slack Channel and provide the following information:\n- Title of AMA\n- Public or Private Livestream\n- Date & Time (YYYY-MM-DD PST)\n- Host\n- Moderator\n- Agenda Link\n- [Attendees (specify if calendar invitations go to specific teams or to gitlab-team-members@gitlab.com)](mailto:gitlab-team-members@gitlab.com)\n- Confirm if this call is \"open to friends and family\"\n3. The EBA will create the event in the EBA Zoom account and add it to the GitLab team meetings calendar.\n- The EBA will add the AMA document link in the description and invite the specified attendees to the meeting.\n- In order to limit traffic in the document during the call, the link for the AMA document in the meeting invitation should contain \"/ preview\" at the end of the address to direct attendees to the preview version, with instructions in the body of the document directing those who have questions to editable version.\n- The EBA will add Alternate Hosts if applicable.",
+          "heading": "Request an AMA > Steps to Request an AMA",
+          "document_title": "ama_data.pdf",
+          "source": "https://handbook.gitlab.com/handbook/company/amas/",
+          "similarity": 0.4516
+        },
+        {
+          "chunk_id": 589,
+          "content": "The Host of a Zoom call is the person leading the conversation, usually the DRI, subject matter expert, and overseer of any slides created for a call (another term for the role is Presenter).\nQuestions will generally be directed to the Host, and they will usually answer them unless they feel that another team member has more information or expertise to offer. The Host/Presenter makes sure that questions are asked in the order they are listed in the agenda document.\nThe \"Host\" term can be confusing as Zoom has a specific definition for Host pertaining mainly to a permission level, which in practice GitLab does not assign to the term. More information on Zoom's definition of \"host\" is explained in the Moderator section below.",
+          "heading": "Defining Terms > Host",
+          "document_title": "ama_data.pdf",
+          "source": "https://handbook.gitlab.com/handbook/company/amas/",
+          "similarity": 0.4424
+        }
+      ],
+      "top_similarity": 0.6153,
+      "passed_threshold": false,
+      "label_status": "verified",
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "first_relevant_rank": null,
+        "reciprocal_rank": 0.0,
+        "hits": 0
+      }
+    },
+    {
+      "id": "ama_004",
+      "question": "Who is the DRI for the CEO AMA?",
+      "category": "direct",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        521
+      ],
+      "retrieved_chunks": [
+        {
+          "chunk_id": 586,
+          "content": "While most AMAs only occur once or as requested, some AMAs are scheduled regularly.\nAMA with the CEO EBA to CEO Monthly\n\nN/A\n\nEBA to CEO\n\nAMAs\n\nDRI\n\nAMA Frequency Alternate Hosts Scheduling DRI",
+          "heading": "Reoccurring AMAs & DRI",
+          "document_title": "ama_data.pdf",
+          "source": "https://handbook.gitlab.com/handbook/company/amas/",
+          "similarity": 0.6492
+        },
+        {
+          "chunk_id": 585,
+          "content": "An AMA (Ask Me Anything) is a session for team members to ask a specific individual or group of individuals questions either generally or on a specific topic.\nExamples include a specific executive member, a particular project, quarterly report follow-up, and regarding a significant policy change at GitLab.",
+          "heading": null,
+          "document_title": "ama_data.pdf",
+          "source": "https://handbook.gitlab.com/handbook/company/amas/",
+          "similarity": 0.5304
+        },
+        {
+          "chunk_id": 609,
+          "content": "_",
+          "heading": null,
+          "document_title": "travel_data.pdf",
+          "source": "https://handbook.gitlab.com/handbook/finance/travel/",
+          "similarity": 0.5299
+        },
+        {
+          "chunk_id": 591,
+          "content": "Attendance is optional - if you are unable to attend an AMA at its scheduled time, don't let that hold you back!\n1. Please enter your questions or comments on the linked Google Doc. Preface your question with your full name (first and last name) because there might be other people with your first name on the call and it's helpful to newcomers if they are distinguished. Remember First Post is a Badge of Honor.\n2. Keep in mind that an AMA may be live streamed and shared publicly and that it's okay to opt out of using your name due to safety and privacy concerns.\n3. Please do not include customer names in your questions/comments.\n4. Be ready to ask your question out loud as it comes up in the queue.\n5. When speaking on the call, please say your name first, to help others know who is speaking.\n6. Please don't use the Zoom chat to add information but add them to the doc so people reading the agenda after the call can also benefit.\n7. Not everything has to be a question. If you have a comment, bias to putting it into the Google Doc so that those who weren't able to attend the meeting live can see what you had to say (and any responses that arose from it).\n8. Thanking and recognizing people is very important.\n9. It's okay to add a question to the end of the queue in the Google Doc as the conversation is taking place.\n10. You can contribute by taking notes to transcribe the answers during the conversation. Thanks!\n11. Make sure there are at least 10 empty items in the list (that just contain a space) for people to add new questions.",
+          "heading": "For Attendees",
+          "document_title": "ama_data.pdf",
+          "source": "https://handbook.gitlab.com/handbook/company/amas/",
+          "similarity": 0.5031
+        },
+        {
+          "chunk_id": 588,
+          "content": "1. To request an AMA be put on the GitLab team meetings calendar, the requestor should find a date and time on the GitLab Team Meetings calendar that works for the AMA host.\n2. The requestor will slack the EBA for their department in the #eba-team Slack Channel and provide the following information:\n- Title of AMA\n- Public or Private Livestream\n- Date & Time (YYYY-MM-DD PST)\n- Host\n- Moderator\n- Agenda Link\n- [Attendees (specify if calendar invitations go to specific teams or to gitlab-team-members@gitlab.com)](mailto:gitlab-team-members@gitlab.com)\n- Confirm if this call is \"open to friends and family\"\n3. The EBA will create the event in the EBA Zoom account and add it to the GitLab team meetings calendar.\n- The EBA will add the AMA document link in the description and invite the specified attendees to the meeting.\n- In order to limit traffic in the document during the call, the link for the AMA document in the meeting invitation should contain \"/ preview\" at the end of the address to direct attendees to the preview version, with instructions in the body of the document directing those who have questions to editable version.\n- The EBA will add Alternate Hosts if applicable.",
+          "heading": "Request an AMA > Steps to Request an AMA",
+          "document_title": "ama_data.pdf",
+          "source": "https://handbook.gitlab.com/handbook/company/amas/",
+          "similarity": 0.5013
+        }
+      ],
+      "top_similarity": 0.6492,
+      "passed_threshold": false,
+      "label_status": "verified",
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "first_relevant_rank": null,
+        "reciprocal_rank": 0.0,
+        "hits": 0
+      }
+    },
+    {
+      "id": "ama_005",
+      "question": "What's the best pizza in town?",
+      "category": "unrelated",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "retrieved_chunks": [
+        {
+          "chunk_id": 609,
+          "content": "_",
+          "heading": null,
+          "document_title": "travel_data.pdf",
+          "source": "https://handbook.gitlab.com/handbook/finance/travel/",
+          "similarity": 0.419
+        },
+        {
+          "chunk_id": 591,
+          "content": "Attendance is optional - if you are unable to attend an AMA at its scheduled time, don't let that hold you back!\n1. Please enter your questions or comments on the linked Google Doc. Preface your question with your full name (first and last name) because there might be other people with your first name on the call and it's helpful to newcomers if they are distinguished. Remember First Post is a Badge of Honor.\n2. Keep in mind that an AMA may be live streamed and shared publicly and that it's okay to opt out of using your name due to safety and privacy concerns.\n3. Please do not include customer names in your questions/comments.\n4. Be ready to ask your question out loud as it comes up in the queue.\n5. When speaking on the call, please say your name first, to help others know who is speaking.\n6. Please don't use the Zoom chat to add information but add them to the doc so people reading the agenda after the call can also benefit.\n7. Not everything has to be a question. If you have a comment, bias to putting it into the Google Doc so that those who weren't able to attend the meeting live can see what you had to say (and any responses that arose from it).\n8. Thanking and recognizing people is very important.\n9. It's okay to add a question to the end of the queue in the Google Doc as the conversation is taking place.\n10. You can contribute by taking notes to transcribe the answers during the conversation. Thanks!\n11. Make sure there are at least 10 empty items in the list (that just contain a space) for people to add new questions.",
+          "heading": "For Attendees",
+          "document_title": "ama_data.pdf",
+          "source": "https://handbook.gitlab.com/handbook/company/amas/",
+          "similarity": 0.3639
+        },
+        {
+          "chunk_id": 585,
+          "content": "An AMA (Ask Me Anything) is a session for team members to ask a specific individual or group of individuals questions either generally or on a specific topic.\nExamples include a specific executive member, a particular project, quarterly report follow-up, and regarding a significant policy change at GitLab.",
+          "heading": null,
+          "document_title": "ama_data.pdf",
+          "source": "https://handbook.gitlab.com/handbook/company/amas/",
+          "similarity": 0.352
+        },
+        {
+          "chunk_id": 604,
+          "content": "Want to know more on what being a Product Manager at GitLab is like? Checkout our Product Management guide for helpful information like our Career Development Framework and learning/development resources.",
+          "heading": "Product Management > Being a Product Manager at GitLab",
+          "document_title": "product_data.pdf",
+          "source": "https://handbook.gitlab.com/handbook/product/",
+          "similarity": 0.2975
+        },
+        {
+          "chunk_id": 588,
+          "content": "1. To request an AMA be put on the GitLab team meetings calendar, the requestor should find a date and time on the GitLab Team Meetings calendar that works for the AMA host.\n2. The requestor will slack the EBA for their department in the #eba-team Slack Channel and provide the following information:\n- Title of AMA\n- Public or Private Livestream\n- Date & Time (YYYY-MM-DD PST)\n- Host\n- Moderator\n- Agenda Link\n- [Attendees (specify if calendar invitations go to specific teams or to gitlab-team-members@gitlab.com)](mailto:gitlab-team-members@gitlab.com)\n- Confirm if this call is \"open to friends and family\"\n3. The EBA will create the event in the EBA Zoom account and add it to the GitLab team meetings calendar.\n- The EBA will add the AMA document link in the description and invite the specified attendees to the meeting.\n- In order to limit traffic in the document during the call, the link for the AMA document in the meeting invitation should contain \"/ preview\" at the end of the address to direct attendees to the preview version, with instructions in the body of the document directing those who have questions to editable version.\n- The EBA will add Alternate Hosts if applicable.",
+          "heading": "Request an AMA > Steps to Request an AMA",
+          "document_title": "ama_data.pdf",
+          "source": "https://handbook.gitlab.com/handbook/company/amas/",
+          "similarity": 0.2909
+        }
+      ],
+      "top_similarity": 0.419,
+      "passed_threshold": false,
+      "label_status": "unanswerable_test",
+      "metrics": {
+        "false_positive": false,
+        "abstained": true
+      }
+    }
+  ]
+}

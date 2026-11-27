@@ -26,7 +26,7 @@ class Chunk(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
     item_id: Mapped[UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("items.id"), nullable=False)
-    embedding: Mapped[list[float]] = mapped_column(Vector(384))
+    embedding: Mapped[list[float]] = mapped_column(Vector(768))
     content: Mapped[str] = mapped_column(String)
     heading: Mapped[str] = mapped_column(String, nullable=True)
     page: Mapped[int] = mapped_column(nullable=True)
@@ -37,4 +37,18 @@ class Chunk(Base):
 
     item: Mapped[Item] = relationship(back_populates="chunks")
 
-    __table_args__ = (Index("ix_documents_search_vector", tsv, postgresql_using="gin"),)
+    __table_args__ = (
+        Index("ix_documents_search_vector", tsv, postgresql_using="gin"),
+        Index(
+            "ix_chunks_embedding_hnsw",
+            "embedding",
+            postgresql_using="hnsw",
+            postgresql_ops={
+                "embedding": "vector_cosine_ops",
+            },
+            postgresql_with={
+                "m": 16,
+                "ef_construction": 64,
+            },
+        ),
+    )

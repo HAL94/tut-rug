@@ -26,7 +26,12 @@ class RedisSettings(BaseSettings):
     REDIS_SERVER: str
 
 
-class Settings(PostgresSettings, AppConfigSettings, RedisSettings, JwtSettings):
+class EmbeddingSettings(BaseSettings):
+    EMBEDDING_API_BASE: str
+    HF_TOKEN: str
+
+
+class Settings(PostgresSettings, AppConfigSettings, RedisSettings, JwtSettings, EmbeddingSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8")
 
 

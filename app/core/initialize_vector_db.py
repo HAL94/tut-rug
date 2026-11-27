@@ -1,10 +1,8 @@
 import logging
 
-from pgvector import Vector
-from sqlalchemy import insert, text
+from sqlalchemy import text
 
 from app.core.database import session_manager
-from app.models import Item
 
 logger = logging.getLogger(__name__)
 
