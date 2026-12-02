@@ -1,4 +1,5 @@
 import logging
+import os
 from pathlib import Path
 
 from app.constants.sim_methods import SimMethod
@@ -30,12 +31,14 @@ def write_eval_report(
     distance_method: SimMethod,
     model_name: str | None = None,
 ) -> Path:
-    report_path = Path(__file__).resolve().parents[1] / "eval.md"
+    base_dir = Path(__file__).resolve().parents[2] / "eval"
+    os.makedirs(base_dir, exist_ok=True)
+    report_path = base_dir / "retrieval_eval.md"
     lines = [
         f"{heading_1('Evaluation 1')}",
         "",
-        f"Strategy: {strategy} chunker from docling",
-        f'Model Name: "{model_name}"',
+        f"- Strategy: {strategy}.",
+        f'- Model Name: "{model_name}."',
         "",
     ]
 
@@ -44,7 +47,7 @@ def write_eval_report(
             [
                 f"## Query {index}",
                 str(result["query"]),
-                f"{table_columns("Property", "Value")}",
+                f"{table_columns('Property', 'Value')}",
                 f"{table_divider(2)}",
                 f"| rank: | {markdown_cell(result['rank'])} |",
                 f"| top_score: | {markdown_cell(result['top_score'])} |",
@@ -77,7 +80,7 @@ def write_eval_report(
         hit_at_k(ranks_filtered, k),
         mrr(ranks_filtered),
     )
-    ranking_lines.extend([f"MRR: {got_mrr}. Top {k} MRR: {got_hit}"])
+    ranking_lines.extend([f"MRR: {got_mrr}. Hit@{k}: {got_hit}"])
 
     ranking_txt = "\n".join(ranking_lines)
     eval_text = "\n".join(lines)

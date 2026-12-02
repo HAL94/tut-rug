@@ -17,6 +17,8 @@ class Item(Base):
     source: Mapped[str] = mapped_column(String(128), nullable=True)
     chunk_strategy: Mapped[str] = mapped_column(nullable=True)
     chunks: Mapped[list["Chunk"]] = relationship(back_populates="item", cascade="all, delete-orphan")
+    department: Mapped[str] = mapped_column(String(128), nullable=True)
+    category: Mapped[str] = mapped_column(String(128), nullable=True)
 
     __table_args__ = (UniqueConstraint("content_hash", "chunk_strategy", name="uq_content_hash_chunk_strategy"),)
 
@@ -32,13 +34,28 @@ class Chunk(Base):
     page: Mapped[int] = mapped_column(nullable=True)
     chunk_strategy: Mapped[str] = mapped_column(nullable=True)
     tsv: Mapped[str] = mapped_column(
-        TSVECTOR, Computed("to_tsvector('english', content)", persisted=True), nullable=True
+        TSVECTOR,
+        Computed(
+            """
+                setweight(to_tsvector('english', coalesce(heading, '')), 'A') ||
+                setweight(to_tsvector('english', coalesce(content, '')), 'B')
+            """,
+            persisted=True,
+        ),
+        nullable=True,
     )
 
     item: Mapped[Item] = relationship(back_populates="chunks")
 
     __table_args__ = (
         Index("ix_documents_search_vector", tsv, postgresql_using="gin"),
+        Index(
+            "chunks_bm25_idx",
+            "id",
+            "content",
+            postgresql_using="paradedb",
+            postgresql_with={"key_field": "id"},
+        ),
         Index(
             "ix_chunks_embedding_hnsw",
             "embedding",

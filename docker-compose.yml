@@ -20,6 +20,8 @@ x-backend: &backend
       condition: service_completed_successfully
   networks:
     - fast_network
+  extra_hosts:
+    - "host.docker.internal:host-gateway"
 
 services:
   backend:
@@ -27,15 +29,21 @@ services:
     env_file:
       - ./.env
     ports:
-    - 8000:8000
+      - 8000:8000
 
   postgres:
-    image: pgvector/pgvector:pg17-trixie
+    # image: pgvector/pgvector:pg17-trixie
+    build:
+      context: ./postgres
     environment:
       POSTGRES_DB: ${PG_DB}
       POSTGRES_USER: ${PG_USER}
       POSTGRES_PASSWORD: ${PG_PW}
       POSTGRES_PORT: ${PG_PORT}
+    command:
+      - postgres
+      - -c
+      - shared_preload_libraries=pg_search
     ports:
       - 5432:5432
     volumes:

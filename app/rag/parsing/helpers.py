@@ -9,7 +9,7 @@ from app.core.database import session_manager
 from app.models import Chunk, Item
 from app.rag.domain.models import EmbeddingModel, HybridChunkerTokenizer
 from app.rag.embedding_client.openai import embed_texts_async
-from app.rag.tokenizer.hf import create_gemma_tokenizer_300m, create_hybrid_chunker
+from app.rag.tokenizer.hf import create_gemma_tokenizer_300m, create_hybrid_chunker, create_nomic_tokenizer
 
 
 def compute_file_hash(file_path: Path) -> str:
@@ -47,6 +47,8 @@ def resolve_model_caller(chosen_model: EmbeddingModel):
             return model.encode(chunks, *args, **kwargs)
         elif chosen_model == EmbeddingModel.TEXT_EMBEDDING_GEMMA_300M_QAT:
             return await embed_texts_async(chunks, chosen_model.value, *args, **kwargs)
+        elif chosen_model == EmbeddingModel.TEXT_EMBEDDING_NOMIC:
+            return await embed_texts_async(chunks, chosen_model.value, *args, **kwargs)
 
     return model_embedder
 
@@ -56,6 +58,8 @@ def resolve_model_kwargs(model: EmbeddingModel, **kwargs):
         return resolve_gemma_300m(**kwargs)
     elif model == EmbeddingModel.MINI_L6_V2:
         return resolve_mini_l6_v2_kwargs(**kwargs)
+    elif model == EmbeddingModel.TEXT_EMBEDDING_NOMIC:
+        return resolve_nomic(**kwargs)
 
 
 def resolve_mini_l6_v2_kwargs(batch_size: int = 32, normalized_embeddings: bool = True):
@@ -63,6 +67,10 @@ def resolve_mini_l6_v2_kwargs(batch_size: int = 32, normalized_embeddings: bool 
 
 
 def resolve_gemma_300m(batch_size: int = 32):
+    return {"batch_size": batch_size}
+
+
+def resolve_nomic(batch_size: int = 32):
     return {"batch_size": batch_size}
 
 
@@ -82,6 +90,8 @@ def resolve_parser_settings(chosen_model: EmbeddingModel, max_tokens: int):
         return {"tokenizer": HybridChunkerTokenizer.MINI_L6_V2.value, "max_tokens": max_tokens}
     elif chosen_model == EmbeddingModel.TEXT_EMBEDDING_GEMMA_300M_QAT:
         return {"tokenizer": create_gemma_tokenizer_300m(max_tokens=max_tokens), "max_tokens": max_tokens}
+    elif chosen_model == EmbeddingModel.TEXT_EMBEDDING_NOMIC:
+        return {"tokenizer": create_nomic_tokenizer(max_tokens=max_tokens), "max_tokens": max_tokens}
 
 
 def process_embedding_chunks(chunks: list[dict], embeddings: list[list[float]]):

@@ -1,10 +1,17 @@
 import asyncio
+import logging
 import os
 
 from openai import AsyncOpenAI
 
 from app.core.config import settings
+from app.core.logging import configure_logging
 from app.rag.domain.models import EmbeddingModel
+
+configure_logging()
+
+logger = logging.getLogger("EmbeddingClient")
+logger.setLevel(logging.INFO)
 
 LM_STUDIO_BASE_URL = os.getenv("LM_STUDIO_BASE_URL", settings.EMBEDDING_API_BASE)
 
@@ -18,6 +25,8 @@ async_client = AsyncOpenAI(
 async def embed_texts_async(texts: list[str], model: str, batch_size: int = 32) -> list[list[float]]:
     """Async version for use inside async ingestion functions."""
     all_embeddings: list[list[float]] = []
+
+    logger.info(LM_STUDIO_BASE_URL)
 
     for i in range(0, len(texts), batch_size):
         batch = [t.replace("\n", " ") for t in texts[i : i + batch_size]]

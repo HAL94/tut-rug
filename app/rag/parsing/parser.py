@@ -19,7 +19,7 @@ from app.rag.domain.models import EmbeddingModel
 from app.rag.domain.source import DataSource
 from app.rag.evaluation.set import DOCUMENTS
 from app.rag.parsing import hybrid_parser, recursive_parser
-from app.rag.parsing.utils import (
+from app.rag.parsing.helpers import (
     compute_file_hash,
     get_file_path,
     reset_db,
@@ -76,7 +76,12 @@ async def parser(file_ls: list[DataSource], model: EmbeddingModel, strategy: Chu
         chunks = await document_process(pdf_path, model=model, strategy=strategy)
         async with session_manager.session() as session:
             item = Item(
-                title=pdf_path.name, content_hash=file_hash, source=source.source_url, chunk_strategy=strategy.value
+                title=pdf_path.name,
+                content_hash=file_hash,
+                source=source.source_url,
+                chunk_strategy=strategy.value,
+                department=source.department,
+                category=source.category,
             )
             session.add(item)
             await session.flush()

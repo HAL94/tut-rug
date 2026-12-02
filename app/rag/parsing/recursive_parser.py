@@ -4,7 +4,7 @@ from docling_core.types.doc import DoclingDocument
 from langchain_text_splitters import Language, MarkdownHeaderTextSplitter, RecursiveCharacterTextSplitter
 
 from app.rag.domain.models import EmbeddingModel
-from app.rag.parsing.utils import resolve_model_caller, resolve_model_kwargs
+from app.rag.parsing.helpers import resolve_model_caller, resolve_model_kwargs
 
 logger = logging.getLogger("RecursiveParser")
 logger.setLevel(logging.INFO)

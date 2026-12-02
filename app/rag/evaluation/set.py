@@ -2,15 +2,22 @@ from app.rag.domain.source import DataSource
 
 DOCUMENTS = [
     DataSource(
-        file_name="ama_data.pdf", source_url="https://handbook.gitlab.com/handbook/company/amas/", category="Company"
+        file_name="ama_data.pdf",
+        source_url="https://handbook.gitlab.com/handbook/company/amas/",
+        category="Communication",
+        department="Company",
     ),
     DataSource(
-        file_name="product_data.pdf", source_url="https://handbook.gitlab.com/handbook/product/", category="Product"
+        file_name="product_data.pdf",
+        source_url="https://handbook.gitlab.com/handbook/product/",
+        category="Product",
+        department="Product",
     ),
     DataSource(
         file_name="travel_data.pdf",
         source_url="https://handbook.gitlab.com/handbook/finance/travel/",
-        category="Finance",
+        category="Travel",
+        department="Finance",
     ),
 ]
 evaluation_set = [
@@ -101,9 +108,8 @@ evaluation_set = [
         "category": "direct",
         "answerable": True,
         "relevant_chunk_ids": [521],  # Fill in after verifying chunks
-        "must_contain": ["EBA to CEO"]
+        "must_contain": ["EBA to CEO"],
     },
-
     # ───────────── Unrelated ─────────────
     {
         "id": "ama_005",
@@ -111,6 +117,6 @@ evaluation_set = [
         "category": "unrelated",
         "answerable": False,
         "relevant_chunk_ids": [],  # Fill in after verifying chunks
-        "must_contain": []
+        "must_contain": [],
     },
 ]

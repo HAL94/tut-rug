@@ -4,7 +4,7 @@ from docling_core.types.doc import DoclingDocument
 
 from app.constants.chunk_strategies import ChunkStrategy
 from app.rag.domain.models import EmbeddingModel
-from app.rag.parsing.utils import (
+from app.rag.parsing.helpers import (
     process_embedding_chunks,
     resolve_model_caller,
     resolve_model_kwargs,

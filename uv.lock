@@ -2995,6 +2995,7 @@ dependencies = [
     { name = "semchunk" },
     { name = "sentence-transformers" },
     { name = "sqlalchemy", extra = ["asyncio"] },
+    { name = "sqlalchemy-paradedb" },
     { name = "torch", version = "2.15.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform == 'darwin'" },
     { name = "torch", version = "2.15.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform != 'darwin'" },
     { name = "torchvision", version = "0.29.1+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform == 'linux'" },
@@ -3033,6 +3034,7 @@ requires-dist = [
     { name = "semchunk", specifier = ">=3.2.5" },
     { name = "sentence-transformers", specifier = ">=6.2.0" },
     { name = "sqlalchemy", extras = ["asyncio"], specifier = ">=2.0.41" },
+    { name = "sqlalchemy-paradedb", specifier = ">=0.17.0" },
     { name = "torch", specifier = ">=2.14.1", index = "https://download.pytorch.org/whl/cpu" },
     { name = "torchvision", marker = "sys_platform == 'linux'", specifier = "==0.29.1+cpu", index = "https://download.pytorch.org/whl/cpu" },
     { name = "uvicorn", specifier = ">=0.35.0" },
@@ -3792,6 +3794,18 @@ wheels = [
 [package.optional-dependencies]
 asyncio = [
     { name = "greenlet" },
+]
+
+[[package]]
+name = "sqlalchemy-paradedb"
+version = "0.17.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "sqlalchemy" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/25/de/83935e15ba762bea6323d158962fd113e2a2d4c62314fd3bbbde68bf58fe/sqlalchemy_paradedb-0.17.0.tar.gz", hash = "sha256:16fd1bbd39b99fc0e74f5a86c025c94e25e1a9a635864618a661e0e4f121c8d6", size = 77326 }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/bd/6c/9c1da3ec9f95fc88d1c7e8986737a6b1f2e32b7f1c4d11adb02017291e71/sqlalchemy_paradedb-0.17.0-py3-none-any.whl", hash = "sha256:4aded28acf84a39a8a47c8a2db4143b9351585389fc3f0ee9d0b71f4fb896ce2", size = 33619 },
 ]
 
 [[package]]
